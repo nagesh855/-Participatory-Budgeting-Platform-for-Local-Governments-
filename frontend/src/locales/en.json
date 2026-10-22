@@ -1,0 +1,323 @@
+{
+  "app": {
+    "name": "Civic Budget"
+  },
+  "common": {
+    "account": "Account",
+    "action": "Action",
+    "avatar": "Avatar",
+    "avatarOf": "Avatar for {{name}}",
+    "browseFiles": "Browse files",
+    "cancel": "Cancel",
+    "close": "Close",
+    "confirm": "Confirm",
+    "dropFiles": "Drop files here",
+    "loading": "Loading",
+    "next": "Next",
+    "noResults": "No results found.",
+    "pageOf": "Page {{page}} of {{total}}",
+    "pagination": "Pagination",
+    "previous": "Previous",
+    "progress": "Progress",
+    "skipToContent": "Skip to content",
+    "sortBy": "Sort by {{label}}"
+  },
+  "nav": {
+    "announcements": "Announcements",
+    "breadcrumb": "Breadcrumb",
+    "collapseMenu": "Collapse menu",
+    "dashboard": "Dashboard",
+    "dashboardMenu": "Dashboard menu",
+    "expandMenu": "Expand menu",
+    "language": "Language",
+    "lightTheme": "Switch to light theme",
+    "darkTheme": "Switch to dark theme",
+    "login": "Log in",
+    "moderation": "Comment moderation",
+    "more": "More",
+    "notifications": "Notifications",
+    "openMenu": "Open navigation menu",
+    "primary": "Primary navigation",
+    "primaryMobile": "Primary mobile navigation",
+    "profile": "Profile",
+    "projects": "Projects",
+    "proposals": "Proposals",
+    "register": "Create account",
+    "reports": "Reports",
+    "search": "Search",
+    "mobileDashboard": "Mobile dashboard navigation"
+  },
+  "languages": {
+    "en": "English",
+    "hi": "हिन्दी",
+    "te": "తెలుగు"
+  },
+  "roles": {
+    "citizen": "Citizen",
+    "official": "Official",
+    "admin": "Administrator"
+  },
+  "pages": {
+    "moderation": "Comment moderation",
+    "identityMethods": "Voter identity methods",
+    "announcements": "Announcements",
+    "analytics": "Analytics",
+    "auditLogs": "Audit logs",
+    "categories": "Categories",
+    "comingSoon": "This section is being prepared. Please check back soon.",
+    "cycles": "Budget cycles",
+    "dashboard": "Dashboard",
+    "editProposal": "Edit proposal",
+    "eligibility": "Eligibility",
+    "forgotPassword": "Forgot password",
+    "funds": "Funds",
+    "login": "Log in",
+    "newProposal": "Create a proposal",
+    "projectDetail": "Project details",
+    "proposalDetail": "Proposal details",
+    "register": "Create an account",
+    "resetPassword": "Reset password",
+    "reviewProposal": "Review proposal",
+    "reviewQueue": "Review queue",
+    "settings": "Settings",
+    "shortlist": "Shortlist",
+    "users": "Users",
+    "verification": "Residency verification",
+    "vote": "Vote",
+    "unauthorized": "Access restricted"
+  },
+  "home": {
+    "communityDescription": "Share ideas, shape local priorities, and follow funded projects from proposal to delivery.",
+    "communityTitle": "Your community. Your budget.",
+    "description": "Help decide how public funds are invested. Explore local proposals, share your ideas, and make your voice count.",
+    "eyebrow": "Participatory budgeting",
+    "explore": "Explore proposals",
+    "statBudget": "Community budget",
+    "statProposals": "Community proposals",
+    "title": "Build a better community, together."
+  },
+  "homeSections": {
+    "sampleData": "Sample information is shown because live community data is temporarily unavailable.",
+    "sampleNotice": "We could not load the latest community data. Showing sample information for now.",
+    "samples": {
+      "categories": {
+        "parks": "Parks & green spaces",
+        "mobility": "Streets & mobility",
+        "spaces": "Community spaces",
+        "health": "Health & wellbeing",
+        "culture": "Learning & culture",
+        "water": "Water & environment"
+      },
+      "areas": {
+        "Central Ward": "Central Ward",
+        "North Ward": "North Ward",
+        "South Ward": "South Ward",
+        "East Ward": "East Ward"
+      },
+      "proposals": {
+        "crossing": {
+          "title": "Safer crossings near the library",
+          "description": "Improve visibility and add a safe crossing for families visiting the library."
+        },
+        "garden": {
+          "title": "A shaded neighborhood play garden",
+          "description": "Create a welcoming green space with shade, seating, and accessible play equipment."
+        },
+        "communityRoom": {
+          "title": "Community room for everyone",
+          "description": "Refresh a shared local room for workshops, meetings, and community events."
+        },
+        "rainGardens": {
+          "title": "Rain gardens for cleaner streets",
+          "description": "Add small rain gardens to help manage storm water and support local planting."
+        }
+      },
+      "projects": {
+        "crossing": {
+          "title": "Safer crossings near the library",
+          "description": "New crossings and improved visibility for people walking to the library.",
+          "update": "Construction is underway near the library entrance."
+        },
+        "garden": {
+          "title": "Neighborhood play garden",
+          "description": "A shaded and accessible place for children and neighbors to gather.",
+          "update": "The community selected the final planting plan."
+        },
+        "communityRoom": {
+          "title": "Community room improvements",
+          "description": "A refreshed shared space for workshops and local events.",
+          "update": "The project team has shared the initial schedule."
+        }
+      }
+    },
+    "cycle": {
+      "kicker": "Budget cycle",
+      "noActive": "A new community budget cycle is on its way",
+      "noActiveDescription": "Get ready to share ideas and help shape local priorities.",
+      "notifyMe": "Notify me",
+      "lastResults": "See the last cycle's results",
+      "titleFallback": "Community budget cycle",
+      "budget": "Community budget",
+      "datePending": "Dates will be announced soon",
+      "deadlineReached": "The deadline has passed",
+      "countdown": "{{days}}d {{hours}}h {{minutes}}m remaining",
+      "nextDeadline": "Next deadline {{date}}",
+      "phases": {
+        "proposalOpen": "Ideas are open",
+        "review": "Community ideas are under review",
+        "voting": "Voting is open",
+        "tallying": "Votes are being counted",
+        "funded": "Winning ideas are funded",
+        "implementation": "Projects are underway",
+        "closed": "Cycle closed"
+      },
+      "actions": {
+        "submitIdea": "Submit an idea",
+        "exploreIdeas": "Explore proposals",
+        "voteNow": "Vote now",
+        "trackProjects": "Track projects"
+      }
+    },
+    "process": {
+      "kicker": "A simple, shared process",
+      "title": "From neighborhood idea to real-world impact",
+      "description": "Your community helps guide every step, from the first idea to the final progress update.",
+      "step": "Step {{number}}",
+      "steps": {
+        "verify": {
+          "title": "Verify",
+          "description": "Confirm you live in the community."
+        },
+        "propose": {
+          "title": "Propose",
+          "description": "Share an idea for a better neighborhood."
+        },
+        "discuss": {
+          "title": "Discuss",
+          "description": "Build support and improve ideas together."
+        },
+        "vote": {
+          "title": "Vote",
+          "description": "Choose the projects that matter to you."
+        },
+        "track": {
+          "title": "Track",
+          "description": "Follow progress and see the impact."
+        }
+      }
+    },
+    "stats": {
+      "kicker": "Community in numbers",
+      "title": "Local voices, real momentum",
+      "description": "A look at the people and ideas shaping the current cycle.",
+      "residents": "Verified residents",
+      "residentsNote": "Eligible to participate",
+      "proposals": "Community proposals",
+      "proposalsNote": "Shared by local residents",
+      "votes": "Votes cast",
+      "votesNote": "In this budget cycle",
+      "allocated": "Funds allocated",
+      "allocatedNote": "Community budget assigned to projects",
+      "unavailable": "Data is not available yet"
+    },
+    "proposals": {
+      "kicker": "Ideas neighbors are backing",
+      "title": "Trending in your community",
+      "description": "See the ideas gathering local support and find one that speaks to you.",
+      "emptyTitle": "No proposals to feature yet",
+      "emptyDescription": "Community ideas will appear here once residents share them.",
+      "category": "Community idea",
+      "location": "Local neighborhood",
+      "costPending": "Cost to be confirmed",
+      "previous": "Previous proposals",
+      "next": "Next proposals",
+      "range": "{{start}}–{{end}} of {{total}}",
+      "all": "Explore all ideas"
+    },
+    "categories": {
+      "kicker": "What matters to you?",
+      "title": "Ideas for every corner of community life",
+      "description": "Explore proposals by the things that make a neighborhood feel like home.",
+      "emptyTitle": "Categories are not available yet",
+      "emptyDescription": "Please check back as community topics are added.",
+      "browse": "Browse ideas",
+      "count_one": "{{formattedCount}} proposal",
+      "count_other": "{{formattedCount}} proposals"
+    },
+    "projects": {
+      "kicker": "From plan to place",
+      "title": "Follow the progress",
+      "description": "See how selected ideas are turning into visible improvements.",
+      "emptyTitle": "No funded projects to show yet",
+      "emptyDescription": "Progress updates will appear here as funded ideas get underway.",
+      "descriptionFallback": "Community-funded project",
+      "inProgress": "In progress",
+      "progress": "Progress",
+      "progressFor": "Progress for {{title}}",
+      "latestUpdate": "Latest update",
+      "updated": "Project updated {{date}}",
+      "noUpdate": "A project update has not been posted yet.",
+      "updateUnavailable": "Some project timelines could not be loaded.",
+      "all": "All projects",
+      "status": {
+        "funded": "Funded",
+        "in_progress": "In progress",
+        "completed": "Completed",
+        "planning": "Planning"
+      }
+    },
+    "transparency": {
+      "kicker": "Open by design",
+      "title": "Every dollar should have a story.",
+      "description": "Explore budget decisions, see what your community supported, and follow public updates on funded work.",
+      "action": "View public report",
+      "reportUnavailable": "A public report will be available after a budget cycle."
+    },
+    "story": {
+      "kicker": "Neighbors make it better",
+      "title": "Good ideas grow when we listen.",
+      "quote": "“I put forward a safer crossing near our school. Seeing neighbors support it made me feel like we can make a difference together.”",
+      "byline": "— A community member",
+      "disclaimer": "Illustrative community story"
+    },
+    "faq": {
+      "kicker": "Questions, answered",
+      "title": "Frequently asked",
+      "items": {
+        "eligibility": {
+          "question": "Who can take part?",
+          "answer": "Residents who meet the local eligibility requirements can share ideas and vote. Create an account to get started and verify your residency when prompted."
+        },
+        "privacy": {
+          "question": "Is my vote private?",
+          "answer": "Yes. Your ballot is kept separate from your public profile. You receive a receipt you can use to confirm your vote was counted."
+        },
+        "selection": {
+          "question": "How are ideas selected?",
+          "answer": "Ideas are reviewed for eligibility and feasibility before the community voting period. The most supported eligible proposals are considered within the available budget."
+        },
+        "tracking": {
+          "question": "How can I follow a funded project?",
+          "answer": "Visit the projects area to see delivery updates, milestones, and spending as selected ideas move forward."
+        }
+      }
+    },
+    "cta": {
+      "kicker": "Everyone belongs in the conversation",
+      "title": "Accessible participation, at every step.",
+      "description": "We’re committed to making this service work for everyone. Need help taking part? Contact our community support team.",
+      "action": "Join your community"
+    }
+  },
+  "footer": {
+    "rights": "© {{year}} Civic Budget. All rights reserved.",
+    "tagline": "Public decisions, made together."
+  },
+  "errors": {
+    "backHome": "Return home",
+    "notFoundCode": "404",
+    "notFoundDescription": "The page you are looking for may have moved or no longer exists.",
+    "notFoundTitle": "Page not found",
+    "unexpected": "Something went wrong. Please refresh the page and try again."
+  }
+}

@@ -1,0 +1,21 @@
+import { useState } from 'react';
+import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
+import { ExternalLink, ShieldAlert } from 'lucide-react';
+import { Link } from 'react-router-dom';
+import axiosClient from '@/api/axiosClient.js';
+import { Button, Card, EmptyState, Skeleton } from '@/components/ui/index.jsx';
+import { formatDateTime } from '@/utils/formatters/index.js';
+
+const unwrap = (r) => r?.data?.data;
+const errorMessage = (e) => e?.response?.data?.message || e?.message || 'Please try again.';
+export default function ModerationPage() {
+  const qc = useQueryClient(); const [page, setPage] = useState(1); const [errors, setErrors] = useState({});
+  const reports = useQuery({ queryKey: ['comment-reports', page], queryFn: async () => { const r = await axiosClient.get('/comments/reports', { params: { page, limit: 10 } }); return { items: unwrap(r) || [], meta: r.data?.meta || {} }; } });
+  const resolve = useMutation({ mutationFn: ({ id, action, hideComment }) => axiosClient.patch(`/comments/reports/${id}`, { action, hideComment }), onSuccess: () => qc.invalidateQueries({ queryKey: ['comment-reports'] }), onError: (e, vars) => setErrors((x) => ({ ...x, [vars.id]: errorMessage(e) })) });
+  if (reports.isLoading) return <div className="space-y-4"><Skeleton lines={5} /><Skeleton lines={5} /></div>;
+  if (reports.isError) return <EmptyState title="Reports couldn’t load" description={errorMessage(reports.error)} action={<Button onClick={() => reports.refetch()}>Try again</Button>} />;
+  return <section><div className="mb-6"><div className="flex items-center gap-3"><ShieldAlert className="text-civic-teal" size={26} /><h1 className="text-2xl font-bold text-civic-ink dark:text-white">Comment moderation</h1></div><p className="mt-2 text-sm text-civic-muted dark:text-slate-300">Review resident reports and decide whether a comment should remain visible.</p></div>
+    {reports.data.items.length ? <div className="space-y-4">{reports.data.items.map((report) => { const comment = report.comment || {}; return <Card key={report._id}><div className="flex flex-wrap items-start justify-between gap-4"><div className="min-w-0 flex-1"><div className="flex flex-wrap items-center gap-2"><span className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-900 dark:bg-amber-950 dark:text-amber-100">{report.status}</span><time className="text-xs text-civic-muted">Reported {formatDateTime(report.createdAt)}</time></div><p className="mt-3 font-semibold text-civic-ink dark:text-white">Reported comment by {comment.author?.name || 'Resident'}</p><p className="mt-2 whitespace-pre-wrap text-sm text-civic-ink dark:text-slate-100">{comment.body || 'Comment unavailable'}</p><p className="mt-3 text-sm"><span className="font-semibold">Report reason: </span>{report.reason}</p><p className="mt-1 text-xs text-civic-muted">{comment.reportCount || 1} report(s) · {comment.status || 'visible'}</p>{comment.proposal && <Link className="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-civic-blue underline" to={`/proposals/${comment.proposal._id}`} target="_blank">{comment.proposal.title || 'View proposal'}<ExternalLink size={14} /></Link>}</div><div className="flex shrink-0 flex-wrap gap-2"><Button variant="secondary" loading={resolve.isPending && resolve.variables?.id === report._id} onClick={() => resolve.mutate({ id: report._id, action: 'dismissed', hideComment: false })}>Dismiss report</Button><Button variant="danger" loading={resolve.isPending && resolve.variables?.id === report._id} onClick={() => resolve.mutate({ id: report._id, action: 'resolved', hideComment: true })}>Resolve & hide</Button></div></div>{errors[report._id] && <p role="alert" className="mt-3 text-sm text-red-700">{errors[report._id]}</p>}</Card>; })}</div> : <EmptyState title="No open reports" description="There are no comment reports waiting for review." />}
+    {reports.data.meta.totalPages > 1 && <div className="mt-6 flex items-center justify-center gap-3"><Button variant="secondary" disabled={page <= 1} onClick={() => setPage((x) => x - 1)}>Previous</Button><span className="text-sm">Page {page} of {reports.data.meta.totalPages}</span><Button variant="secondary" disabled={page >= reports.data.meta.totalPages} onClick={() => setPage((x) => x + 1)}>Next</Button></div>}
+  </section>;
+}
