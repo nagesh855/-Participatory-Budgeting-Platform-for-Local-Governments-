@@ -5,7 +5,7 @@ const apiBase = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '');
 const baseURL = `${apiBase}/api/v1`;
 
 export const axiosClient = axios.create({
-  baseURL,
+  baseURL:"https://participatory-budgeting-platform-for.onrender.com",
   withCredentials: true,
   headers: {
     Accept: 'application/json',
